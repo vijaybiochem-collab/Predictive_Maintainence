@@ -16,14 +16,11 @@ else:
 
     # User Inputs corresponding to the training dataset features
     engine_rpm = st.slider("engine RPM", min_value=60, max_value=2400, value=350)
-    lub_oil_pressure = st.number_input("Lube Oil Pressure", min_value=0.00, max_value=8.00, value=0)
-    fuel_pressure = st.number_input("Fuel Pressure", min_value=0.00, max_value=20.00, value= 2)
-    coolant_pressure = st.number_input("Coolant Pressure", min_value=0.00, max_value=8.00, value=2)
-    lub_oil_temp = st.number_input("Lubricant Oil Temperature", min_value=71.00, max_value=90.00, value=80 )
-    coolant_temp = st.number_input("Coolant Temperature",  min_value=62.00, max_value=90.00, value=75 )
-
-
-    # Categorical Inputs
+    lub_oil_pressure = st.number_input("Lube Oil Pressure", min_value=0.00, max_value=8.00, value=0.0)
+    fuel_pressure = st.number_input("Fuel Pressure", min_value=0.00, max_value=20.00, value=2.0)
+    coolant_pressure = st.number_input("Coolant Pressure", min_value=0.00, max_value=8.00, value=2.0)
+    lub_oil_temp = st.number_input("Lubricant Oil Temperature", min_value=71.00, max_value=90.00, value=80.0)
+    coolant_temp = st.number_input("Coolant Temperature",  min_value=62.00, max_value=90.00, value=75.0)
 
     # Gather inputs into DataFrame
     input_data = pd.DataFrame({
@@ -33,7 +30,6 @@ else:
         "coolant_pressure": [coolant_pressure],
         "lub_oil_temp": [lub_oil_temp],
         "coolant_temp": [coolant_temp],
-
     })
 
     if st.button("Predict Engine Condition"):
