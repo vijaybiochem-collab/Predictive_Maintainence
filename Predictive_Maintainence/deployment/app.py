@@ -15,13 +15,12 @@ else:
     model = joblib.load(model_path)
 
     # User Inputs corresponding to the training dataset features
-    engine_rpm = st.number_input("engine RPM", min_value=18, max_value=100, value=35)
-    lub_oil_pressure = st.selectbox("Lube Oil Pressure", [1, 2, 3], index=0)
-    fuel_pressure = st.number_input("Fuel Pressure", min_value=0, max_value=150, value=15)
-    coolant_pressure = st.slider("Coolant Pressure", 1, 5, 3)
-    lub_oil_temp = st.slider("Lubricant Oil Temperature", 1, 6, 4)
-    coolant_temp = st.selectbox("Coolant Temperature", [3.0, 4.0, 5.0], index=0)
-    number_of_trips = st.number_input("Average Annual Trips", min_value=1, max_value=30, value=3)
+    engine_rpm = st.slider("engine RPM", min_value=60, max_value=2400, value=350)
+    lub_oil_pressure = st.slider("Lube Oil Pressure", min_value=0.00, max_value=8.00, value=0)
+    fuel_pressure = st.slider("Fuel Pressure", min_value=0.00, max_value=20.00, value= 2)
+    coolant_pressure = st.slider("Coolant Pressure", min_value=0.00, max_value=8.00, value= 2 )
+    lub_oil_temp = st.slider("Lubricant Oil Temperature", min_value=71.00, max_value=90.00, value= 80 )
+    coolant_temp = st.slider("Coolant Temperature",  min_value=62.00, max_value=90.00, value= 75 )
 
 
     # Categorical Inputs
