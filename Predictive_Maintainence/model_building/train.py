@@ -102,7 +102,7 @@ with mlflow.start_run():
     })
 
     # Save next to app.py
-    model_path = "Predictive_Maintainence/deployment/best_gradient_boosting_model.joblib"
+    model_path = "Predictive_Maintainence/deployment/best_gradient_boosting_model_v1.joblib"
     joblib.dump(best_model, model_path)
     mlflow.log_artifact(model_path, artifact_path="model")
     print(f"Model saved to {model_path}")
